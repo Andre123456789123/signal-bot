@@ -1,51 +1,51 @@
-from indicators import get_indicators
-from config import EMA_FAST, EMA_SLOW, RSI_PERIOD, MIN_SCORE
+from indicators import obter_indicadores
+from config import EMA_RAPIDA, EMA_LENTA, RSI_PERIODO, SCORE_MINIMO
 import pandas as pd
 
 
-def analyze(df: pd.DataFrame) -> dict | None:
-    ind = get_indicators(df, EMA_FAST, EMA_SLOW, RSI_PERIOD)
+def analisar(df: pd.DataFrame) -> dict | None:
+    ind = obter_indicadores(df, EMA_RAPIDA, EMA_LENTA, RSI_PERIODO)
 
-    ema_fast = ind["ema_fast"]
-    ema_slow = ind["ema_slow"]
+    ema_rapida = ind["ema_rapida"]
+    ema_lenta = ind["ema_lenta"]
     rsi = ind["rsi"]
-    open_price = ind["open"]
-    close_price = ind["close"]
+    abertura = ind["abertura"]
+    fechamento = ind["fechamento"]
 
     score = 0
-    direction = None
+    direcao = None
 
-    bullish_candle = close_price > open_price
-    bearish_candle = close_price < open_price
-    trend_up = ema_fast > ema_slow
-    trend_down = ema_fast < ema_slow
-    rsi_up = rsi > 50
-    rsi_down = rsi < 50
+    vela_alta = fechamento > abertura
+    vela_baixa = fechamento < abertura
+    tendencia_alta = ema_rapida > ema_lenta
+    tendencia_baixa = ema_rapida < ema_lenta
+    rsi_acima = rsi > 50
+    rsi_abaixo = rsi < 50
 
-    if trend_up and trend_down is False:
+    if tendencia_alta:
         score += 3
-        direction = "CALL"
-    elif trend_down and trend_up is False:
+        direcao = "CALL"
+    elif tendencia_baixa:
         score += 3
-        direction = "PUT"
+        direcao = "PUT"
 
-    if direction == "CALL" and rsi_up:
+    if direcao == "CALL" and rsi_acima:
         score += 3
-    elif direction == "PUT" and rsi_down:
-        score += 3
-
-    if direction == "CALL" and bullish_candle:
-        score += 3
-    elif direction == "PUT" and bearish_candle:
+    elif direcao == "PUT" and rsi_abaixo:
         score += 3
 
-    if score < MIN_SCORE or direction is None:
+    if direcao == "CALL" and vela_alta:
+        score += 3
+    elif direcao == "PUT" and vela_baixa:
+        score += 3
+
+    if score < SCORE_MINIMO or direcao is None:
         return None
 
     return {
-        "direction": direction,
+        "direcao": direcao,
         "score": score,
         "rsi": round(rsi, 2),
-        "ema_fast": round(ema_fast, 5),
-        "ema_slow": round(ema_slow, 5),
+        "ema_rapida": round(ema_rapida, 5),
+        "ema_lenta": round(ema_lenta, 5),
     }

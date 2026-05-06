@@ -1,31 +1,31 @@
 import pandas as pd
 
 
-def calculate_ema(series: pd.Series, period: int) -> pd.Series:
-    return series.ewm(span=period, adjust=False).mean()
+def calcular_ema(serie: pd.Series, periodo: int) -> pd.Series:
+    return serie.ewm(span=periodo, adjust=False).mean()
 
 
-def calculate_rsi(series: pd.Series, period: int = 14) -> pd.Series:
-    delta = series.diff()
-    gain = delta.clip(lower=0)
-    loss = -delta.clip(upper=0)
-    avg_gain = gain.ewm(com=period - 1, adjust=False).mean()
-    avg_loss = loss.ewm(com=period - 1, adjust=False).mean()
-    rs = avg_gain / avg_loss
+def calcular_rsi(serie: pd.Series, periodo: int = 14) -> pd.Series:
+    delta = serie.diff()
+    ganho = delta.clip(lower=0)
+    perda = -delta.clip(upper=0)
+    media_ganho = ganho.ewm(com=periodo - 1, adjust=False).mean()
+    media_perda = perda.ewm(com=periodo - 1, adjust=False).mean()
+    rs = media_ganho / media_perda
     rsi = 100 - (100 / (1 + rs))
     return rsi
 
 
-def get_indicators(df: pd.DataFrame, ema_fast: int, ema_slow: int, rsi_period: int) -> dict:
-    close = df["close"]
-    ema9 = calculate_ema(close, ema_fast)
-    ema21 = calculate_ema(close, ema_slow)
-    rsi = calculate_rsi(close, rsi_period)
+def obter_indicadores(df: pd.DataFrame, ema_rapida: int, ema_lenta: int, rsi_periodo: int) -> dict:
+    fechamento = df["close"]
+    ema9 = calcular_ema(fechamento, ema_rapida)
+    ema21 = calcular_ema(fechamento, ema_lenta)
+    rsi = calcular_rsi(fechamento, rsi_periodo)
 
     return {
-        "ema_fast": ema9.iloc[-1],
-        "ema_slow": ema21.iloc[-1],
+        "ema_rapida": ema9.iloc[-1],
+        "ema_lenta": ema21.iloc[-1],
         "rsi": rsi.iloc[-1],
-        "open": df["open"].iloc[-1],
-        "close": close.iloc[-1],
+        "abertura": df["open"].iloc[-1],
+        "fechamento": fechamento.iloc[-1],
     }

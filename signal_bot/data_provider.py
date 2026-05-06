@@ -1,33 +1,32 @@
 import requests
 import pandas as pd
-from config import TWELVE_DATA_API_KEY, INTERVAL, OUTPUTSIZE
+from config import TWELVE_DATA_API_KEY, INTERVALO, OUTPUTSIZE
 
 
-def fetch_candles(pair: str) -> pd.DataFrame | None:
-    symbol = pair.replace("/", "")
+def buscar_candles(par: str) -> pd.DataFrame | None:
     url = "https://api.twelvedata.com/time_series"
     params = {
-        "symbol": pair,
-        "interval": INTERVAL,
+        "symbol": par,
+        "interval": INTERVALO,
         "outputsize": OUTPUTSIZE,
         "apikey": TWELVE_DATA_API_KEY,
         "format": "JSON",
     }
     try:
-        response = requests.get(url, params=params, timeout=10)
-        data = response.json()
+        resposta = requests.get(url, params=params, timeout=10)
+        dados = resposta.json()
 
-        if "values" not in data:
-            print(f"[data_provider] No values for {pair}: {data.get('message', 'unknown error')}")
+        if "values" not in dados:
+            print(f"[dados] Sem valores para {par}: {dados.get('message', 'erro desconhecido')}")
             return None
 
-        df = pd.DataFrame(data["values"])
-        df = df.rename(columns={"datetime": "time"})
+        df = pd.DataFrame(dados["values"])
+        df = df.rename(columns={"datetime": "hora"})
         for col in ["open", "high", "low", "close"]:
             df[col] = pd.to_numeric(df[col])
-        df = df.sort_values("time").reset_index(drop=True)
+        df = df.sort_values("hora").reset_index(drop=True)
         return df
 
     except Exception as e:
-        print(f"[data_provider] Error fetching {pair}: {e}")
+        print(f"[dados] Erro ao buscar {par}: {e}")
         return None

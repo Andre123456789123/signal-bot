@@ -1,33 +1,39 @@
 from datetime import datetime, timedelta
-from config import ANTI_LOSS_ENABLED, MAX_CONSECUTIVE_LOSSES, PAUSE_AFTER_LOSS_MINUTES
+import pytz
+from config import ANTI_LOSS_ATIVO, MAX_PERDAS_CONSECUTIVAS, PAUSA_APOS_PERDA_MINUTOS, FUSO_HORARIO
 
 
-class RiskManager:
+def agora_sp():
+    return datetime.now(pytz.timezone(FUSO_HORARIO))
+
+
+class GerenciadorDeRisco:
     def __init__(self):
-        self.consecutive_losses = 0
-        self.paused_until: datetime | None = None
+        self.perdas_consecutivas = 0
+        self.pausado_ate: datetime | None = None
 
-    def is_paused(self) -> bool:
-        if not ANTI_LOSS_ENABLED:
+    def esta_pausado(self) -> bool:
+        if not ANTI_LOSS_ATIVO:
             return False
-        if self.paused_until and datetime.now() < self.paused_until:
-            remaining = int((self.paused_until - datetime.now()).total_seconds() / 60)
-            print(f"[risk] Signals paused. Resuming in ~{remaining} min.")
+        agora = agora_sp()
+        if self.pausado_ate and agora < self.pausado_ate:
+            restante = int((self.pausado_ate - agora).total_seconds() / 60)
+            print(f"[risco] Sinais pausados. Retomando em ~{restante} min.")
             return True
-        if self.paused_until and datetime.now() >= self.paused_until:
-            print("[risk] Pause lifted. Resuming signals.")
-            self.paused_until = None
-            self.consecutive_losses = 0
+        if self.pausado_ate and agora >= self.pausado_ate:
+            print("[risco] Pausa encerrada. Sinais retomados.")
+            self.pausado_ate = None
+            self.perdas_consecutivas = 0
         return False
 
-    def register_loss(self):
-        if not ANTI_LOSS_ENABLED:
+    def registrar_perda(self):
+        if not ANTI_LOSS_ATIVO:
             return
-        self.consecutive_losses += 1
-        print(f"[risk] Consecutive losses: {self.consecutive_losses}")
-        if self.consecutive_losses >= MAX_CONSECUTIVE_LOSSES:
-            self.paused_until = datetime.now() + timedelta(minutes=PAUSE_AFTER_LOSS_MINUTES)
-            print(f"[risk] Limit reached. Pausing until {self.paused_until.strftime('%H:%M')}")
+        self.perdas_consecutivas += 1
+        print(f"[risco] Perdas consecutivas: {self.perdas_consecutivas}")
+        if self.perdas_consecutivas >= MAX_PERDAS_CONSECUTIVAS:
+            self.pausado_ate = agora_sp() + timedelta(minutes=PAUSA_APOS_PERDA_MINUTOS)
+            print(f"[risco] Limite atingido. Pausando até {self.pausado_ate.strftime('%H:%M')} (Horário de Brasília)")
 
-    def register_win(self):
-        self.consecutive_losses = 0
+    def registrar_vitoria(self):
+        self.perdas_consecutivas = 0

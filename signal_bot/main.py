@@ -3,62 +3,88 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(__file__))
 
+import pytz
 from datetime import datetime
-from config import PAIRS, SCAN_INTERVAL_SECONDS
-from data_provider import fetch_candles
-from strategy import analyze
-from telegram_bot import send_signal, send_message
-from risk_manager import RiskManager
+from config import PARES, INTERVALO_SCAN_SEGUNDOS, FUSO_HORARIO
+from data_provider import buscar_candles
+from strategy import analisar
+from telegram_bot import enviar_sinal, enviar_mensagem, testar_conexao
+from risk_manager import GerenciadorDeRisco
 
-stats = {"wins": 0, "losses": 0, "signals": 0}
-risk = RiskManager()
+estatisticas = {"vitorias": 0, "derrotas": 0, "sinais": 0}
+risco = GerenciadorDeRisco()
+
+PAUSA_ENTRE_PARES_SEGUNDOS = 13
 
 
-def print_stats():
-    total = stats["wins"] + stats["losses"]
-    winrate = (stats["wins"] / total * 100) if total > 0 else 0.0
+def hora_sp() -> str:
+    fuso = pytz.timezone(FUSO_HORARIO)
+    return datetime.now(fuso).strftime("%H:%M:%S")
+
+
+def exibir_estatisticas():
+    total = estatisticas["vitorias"] + estatisticas["derrotas"]
+    taxa = (estatisticas["vitorias"] / total * 100) if total > 0 else 0.0
     print(
-        f"\n[stats] Signals: {stats['signals']} | "
-        f"Wins: {stats['wins']} | Losses: {stats['losses']} | "
-        f"Winrate: {winrate:.1f}%"
+        f"\n[estatísticas] Sinais: {estatisticas['sinais']} | "
+        f"Vitórias: {estatisticas['vitorias']} | Derrotas: {estatisticas['derrotas']} | "
+        f"Taxa de acerto: {taxa:.1f}%"
     )
 
 
-def run():
-    print("=" * 50)
-    print("  Binary Options Signal Bot — Starting up")
-    print(f"  Pairs: {', '.join(PAIRS)}")
-    print(f"  Scan interval: {SCAN_INTERVAL_SECONDS}s")
-    print("=" * 50)
-    send_message("🤖 Signal bot started. Monitoring forex pairs on M1.")
+def executar():
+    print("=" * 55)
+    print("  🤖 Bot de Sinais — Opções Binárias")
+    print(f"  Pares: {', '.join(PARES)}")
+    print(f"  Intervalo de análise: {INTERVALO_SCAN_SEGUNDOS}s")
+    print(f"  Fuso horário: {FUSO_HORARIO}")
+    print(f"  Pausa entre pares: {PAUSA_ENTRE_PARES_SEGUNDOS}s (limite API)")
+    print("=" * 55)
+
+    print("\n[telegram] Testando conexão com o bot...")
+    if not testar_conexao():
+        print("[telegram] ⚠️  Verifique se o bot foi adicionado ao grupo/chat e se o CHAT_ID está correto.")
+        print("[telegram]    O bot continuará rodando e tentará enviar os sinais normalmente.\n")
+    else:
+        enviar_mensagem(
+            "🤖 Bot de sinais iniciado!\n"
+            "📊 Monitorando pares forex no M1.\n"
+            "🕐 Fuso horário: Horário de Brasília (BRT)"
+        )
 
     while True:
-        print(f"\n[{datetime.now().strftime('%H:%M:%S')}] Scanning {len(PAIRS)} pairs...")
+        print(f"\n[{hora_sp()} | Brasília] Analisando {len(PARES)} pares...")
 
-        if risk.is_paused():
-            time.sleep(SCAN_INTERVAL_SECONDS)
+        if risco.esta_pausado():
+            time.sleep(INTERVALO_SCAN_SEGUNDOS)
             continue
 
-        for pair in PAIRS:
-            df = fetch_candles(pair)
+        for i, par in enumerate(PARES):
+            df = buscar_candles(par)
             if df is None or len(df) < 30:
-                print(f"  [{pair}] Insufficient data, skipping.")
-                continue
-
-            result = analyze(df)
-            if result:
-                stats["signals"] += 1
-                direction = result["direction"]
-                score = result["score"]
-                print(f"  [{pair}] SIGNAL → {direction} | Score: {score}/9 | RSI: {result['rsi']}")
-                send_signal(pair, direction, score)
+                print(f"  [{par}] Dados insuficientes, pulando.")
             else:
-                print(f"  [{pair}] No signal.")
+                resultado = analisar(df)
+                if resultado:
+                    estatisticas["sinais"] += 1
+                    direcao = resultado["direcao"]
+                    score = resultado["score"]
+                    print(
+                        f"  [{par}] SINAL → {direcao} | "
+                        f"Score: {score}/9 | RSI: {resultado['rsi']}"
+                    )
+                    enviar_sinal(par, direcao, score)
+                else:
+                    print(f"  [{par}] Sem sinal.")
 
-        print_stats()
-        print(f"  Next scan in {SCAN_INTERVAL_SECONDS}s...")
-        time.sleep(SCAN_INTERVAL_SECONDS)
+            if i < len(PARES) - 1:
+                time.sleep(PAUSA_ENTRE_PARES_SEGUNDOS)
+
+        exibir_estatisticas()
+        tempo_restante = max(5, INTERVALO_SCAN_SEGUNDOS - (PAUSA_ENTRE_PARES_SEGUNDOS * (len(PARES) - 1)))
+        print(f"  Aguardando {tempo_restante}s para próxima análise...")
+        time.sleep(tempo_restante)
 
 
 if __name__ == "__main__":
-    run()
+    executar()
