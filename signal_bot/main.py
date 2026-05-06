@@ -8,8 +8,9 @@ from datetime import datetime
 from config import PARES, INTERVALO_SCAN_SEGUNDOS, FUSO_HORARIO
 from data_provider import buscar_candles
 from strategy import analisar
-from telegram_bot import enviar_sinal, enviar_mensagem, testar_conexao
+from telegram_bot import enviar_sinal, enviar_mensagem, testar_conexao, detectar_chat_id
 from risk_manager import GerenciadorDeRisco
+from feedback import iniciar_feedback
 
 estatisticas = {"vitorias": 0, "derrotas": 0, "sinais": 0}
 risco = GerenciadorDeRisco()
@@ -42,15 +43,26 @@ def executar():
     print("=" * 55)
 
     print("\n[telegram] Testando conexão com o bot...")
+    detectar_chat_id()
+
     if not testar_conexao():
-        print("[telegram] ⚠️  Verifique se o bot foi adicionado ao grupo/chat e se o CHAT_ID está correto.")
-        print("[telegram]    O bot continuará rodando e tentará enviar os sinais normalmente.\n")
+        print(
+            "[telegram] ⚠️  Não foi possível enviar mensagem ao grupo.\n"
+            "[telegram]    Certifique-se de que o bot foi adicionado ao grupo como membro.\n"
+            "[telegram]    O bot continuará rodando normalmente.\n"
+        )
     else:
         enviar_mensagem(
             "🤖 Bot de sinais iniciado!\n"
             "📊 Monitorando pares forex no M1.\n"
-            "🕐 Fuso horário: Horário de Brasília (BRT)"
+            "🕐 Fuso horário: Horário de Brasília (BRT)\n\n"
+            "🎮 Comandos disponíveis:\n"
+            "/ganhou — registrar vitória\n"
+            "/perdeu — registrar derrota\n"
+            "/stats — ver estatísticas"
         )
+
+    iniciar_feedback(estatisticas, risco)
 
     while True:
         print(f"\n[{hora_sp()} | Brasília] Analisando {len(PARES)} pares...")
