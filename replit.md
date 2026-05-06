@@ -1,45 +1,59 @@
-# [Project name]
+# Binary Options Signal Bot
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Automatically generates CALL/PUT signals for forex pairs using EMA/RSI indicators and sends them to Telegram in real time.
 
 ## Run & Operate
 
+- **Signal Bot workflow** — runs `cd signal_bot && python main.py` continuously
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Required env secrets: `TWELVE_DATA_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Python 3.11
+- Libraries: `requests`, `pandas`, `ta`, `python-telegram-bot==13.15`
+- Data: Twelve Data API (1-min candles)
+- Alerts: Telegram Bot API
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `signal_bot/main.py` — entry point, main loop
+- `signal_bot/config.py` — all configuration and env var loading
+- `signal_bot/strategy.py` — scoring logic (EMA cross + RSI + candle direction)
+- `signal_bot/indicators.py` — EMA and RSI calculations
+- `signal_bot/data_provider.py` — Twelve Data API fetcher
+- `signal_bot/telegram_bot.py` — Telegram message sender
+- `signal_bot/risk_manager.py` — anti-loss pause logic
+- `signal_bot/requirements.txt` — Python dependencies
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- No database — stats kept in memory, resets on restart
+- Score system: 3pts trend + 3pts RSI + 3pts candle = 9 max; signal fires only at score ≥ 6
+- Anti-loss system pauses signals after N consecutive losses (configurable in config.py)
+- Pairs scanned every 60 seconds in sequence using 1-min M1 candles
+- `python-telegram-bot` v13.15 used (sync API, no async complexity)
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Monitors 5 forex pairs: EUR/USD, GBP/USD, USD/JPY, EUR/JPY, GBP/JPY
+- Sends scored CALL/PUT signals to Telegram with entry time
+- Tracks win/loss stats and winrate in console
+- Pauses automatically after hitting max consecutive losses
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Keep code simple and functional — no databases, no AI, no Selenium
+- Portuguese language in spec/comments is fine
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Twelve Data free tier has rate limits — 60s scan interval is safe
+- `TELEGRAM_CHAT_ID` must include `-` for group chats (e.g. `-5299811830`)
+- Win/loss tracking requires manual input — bot does not auto-detect trade outcomes
+- Risk manager `register_loss()` / `register_win()` must be called manually from main.py if you want automated loss tracking
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Twelve Data API docs: https://twelvedata.com/docs
+- Telegram Bot API docs: https://core.telegram.org/bots/api
