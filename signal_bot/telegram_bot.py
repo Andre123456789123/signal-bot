@@ -35,7 +35,7 @@ def detectar_chat_id() -> None:
                 return
         except Exception:
             pass
-    print(f"[telegram] ❌ Nenhum formato de Chat ID funcionou. Candidatos testados: {candidatos}")
+    print(f"[telegram] ❌ Nenhum formato de Chat ID funcionou.")
 
 
 def testar_conexao() -> bool:
@@ -54,18 +54,20 @@ def testar_conexao() -> bool:
         return False
 
 
-def enviar_sinal(par: str, direcao: str, score: int) -> bool:
+def enviar_sinal(par: str, direcao: str, score: int, otc: bool = False) -> bool:
     emoji = "🟢" if direcao == "CALL" else "🔴"
     seta = "🔼 CALL" if direcao == "CALL" else "🔽 PUT"
-    simbolo = par.replace("/", "")
+    simbolo = par.replace("/", "").replace("-", " ")
     entrada = hora_entrada_sao_paulo()
+    tipo_mercado = "OTC" if otc else "Mercado Aberto"
+    tipo_linha = "📌 OTC" if otc else "🌐 Mercado Aberto"
 
     mensagem = (
         f"{emoji} {seta} — {simbolo}\n"
         f"⏰ Entrar às: {entrada} (Horário de Brasília)\n"
         f"📊 M1\n"
         f"💡 Score: {score}/9\n"
-        f"🌐 Mercado Aberto"
+        f"{tipo_linha}"
     )
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
@@ -78,7 +80,7 @@ def enviar_sinal(par: str, direcao: str, score: int) -> bool:
     try:
         resposta = requests.post(url, json=payload, timeout=10)
         if resposta.status_code == 200:
-            print(f"[telegram] ✅ Sinal enviado: {direcao} {par} score={score} | entrada às {entrada}")
+            print(f"[telegram] ✅ Sinal {'OTC ' if otc else ''}enviado: {direcao} {par} score={score} | entrada às {entrada}")
             return True
         dados = resposta.json()
         print(f"[telegram] ❌ Falha ao enviar: {dados.get('description', resposta.text)}")

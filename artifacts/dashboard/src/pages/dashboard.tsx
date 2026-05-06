@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { RefreshCw, Activity, AlertTriangle, TrendingUp, Crosshair, BarChart2 } from "lucide-react";
+import { RefreshCw, Activity, AlertTriangle, TrendingUp, Crosshair, BarChart2, Wifi } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Dashboard() {
@@ -40,14 +40,20 @@ export default function Dashboard() {
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 flex-wrap justify-end">
           {isLoading ? (
             <Skeleton className="h-8 w-40" />
           ) : (
             <>
               <div className="flex flex-col items-end">
                 <span className="text-xs text-muted-foreground">Último Scan</span>
-                <span className="text-sm font-bold">{stats?.ultimo_scan || "N/A"}</span>
+                <span className="text-sm font-bold">{stats?.ultimo_scan ? new Date(stats.ultimo_scan).toLocaleTimeString("pt-BR") : "N/A"}</span>
+              </div>
+              <div className="flex items-center gap-2 border border-border px-3 py-1.5 rounded bg-card">
+                <Wifi className={`w-3.5 h-3.5 ${stats?.modo === "OTC" ? "text-yellow-400" : "text-blue-400"}`} />
+                <span className="text-sm font-bold uppercase tracking-widest">
+                  {stats?.modo === "OTC" ? "OTC" : stats?.modo === "AMBOS" ? "REG + OTC" : "REGULAR"}
+                </span>
               </div>
               <div className="flex items-center gap-2 border border-border px-3 py-1.5 rounded bg-card">
                 <div className={`w-3 h-3 rounded-full ${stats?.pausado ? "bg-destructive" : "bg-primary animate-pulse"}`} />
@@ -121,6 +127,7 @@ export default function Dashboard() {
             <TableHeader className="bg-card sticky top-0 z-10">
               <TableRow className="border-border hover:bg-transparent">
                 <TableHead className="font-bold">PAR</TableHead>
+                <TableHead className="font-bold">TIPO</TableHead>
                 <TableHead className="font-bold">DIREÇÃO</TableHead>
                 <TableHead className="font-bold">ENTRADA</TableHead>
                 <TableHead className="font-bold">SCORE</TableHead>
@@ -133,16 +140,17 @@ export default function Dashboard() {
                 Array.from({ length: 5 }).map((_, i) => (
                   <TableRow key={i} className="border-border">
                     <TableCell><Skeleton className="h-4 w-16" /></TableCell>
+                    <TableCell><Skeleton className="h-5 w-12 rounded" /></TableCell>
                     <TableCell><Skeleton className="h-6 w-16 rounded-full" /></TableCell>
                     <TableCell><Skeleton className="h-4 w-12" /></TableCell>
-                    <TableCell><Skeleton className="h-4 w-8" /></TableCell>
+                    <TableCell><Skeleton className="h-4 w-20" /></TableCell>
                     <TableCell><Skeleton className="h-4 w-8" /></TableCell>
                     <TableCell className="text-right"><Skeleton className="h-6 w-20 ml-auto rounded-full" /></TableCell>
                   </TableRow>
                 ))
               ) : history.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="h-48 text-center text-muted-foreground uppercase tracking-widest">
+                  <TableCell colSpan={7} className="h-48 text-center text-muted-foreground uppercase tracking-widest">
                     Nenhum sinal registrado ainda.
                   </TableCell>
                 </TableRow>
@@ -151,8 +159,13 @@ export default function Dashboard() {
                   <TableRow key={`${item.horario}-${idx}`} className="border-border hover:bg-secondary/20 transition-colors">
                     <TableCell className="font-bold">{item.par}</TableCell>
                     <TableCell>
-                      <Badge 
-                        variant="outline" 
+                      <span className={`text-xs font-bold px-1.5 py-0.5 rounded tracking-widest border ${item.otc ? 'border-yellow-500/50 text-yellow-400 bg-yellow-400/10' : 'border-blue-500/50 text-blue-400 bg-blue-400/10'}`}>
+                        {item.otc ? 'OTC' : 'REG'}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant="outline"
                         className={`font-bold ${item.direcao === 'CALL' ? 'text-primary border-primary bg-primary/10' : 'text-destructive border-destructive bg-destructive/10'}`}
                       >
                         {item.direcao}
@@ -164,8 +177,8 @@ export default function Dashboard() {
                     <TableCell>
                       <div className="flex gap-0.5">
                         {Array.from({ length: 9 }).map((_, i) => (
-                          <div 
-                            key={i} 
+                          <div
+                            key={i}
                             className={`w-1.5 h-3 rounded-sm ${i < item.score ? (item.direcao === 'CALL' ? 'bg-primary' : 'bg-destructive') : 'bg-secondary'}`}
                           />
                         ))}
@@ -178,8 +191,8 @@ export default function Dashboard() {
                       {!item.resultado ? (
                         <span className="text-muted-foreground uppercase text-xs tracking-wider animate-pulse">Aguardando</span>
                       ) : (
-                        <Badge 
-                          variant="outline" 
+                        <Badge
+                          variant="outline"
                           className={`uppercase tracking-wider ${item.resultado === 'ganhou' ? 'bg-primary/20 text-primary border-primary' : 'bg-destructive/20 text-destructive border-destructive'}`}
                         >
                           {item.resultado}

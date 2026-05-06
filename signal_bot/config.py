@@ -6,6 +6,28 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 PARES = ["EUR/USD", "GBP/USD", "USD/JPY", "EUR/JPY", "GBP/JPY"]
 
+PARES_OTC = [
+    "EUR/USD-OTC",
+    "GBP/USD-OTC",
+    "USD/JPY-OTC",
+    "EUR/JPY-OTC",
+    "GBP/JPY-OTC",
+    "AUD/USD-OTC",
+    "USD/CAD-OTC",
+]
+
+OTC_MAPA_DADOS = {
+    "EUR/USD-OTC": "EUR/USD",
+    "GBP/USD-OTC": "GBP/USD",
+    "USD/JPY-OTC": "USD/JPY",
+    "EUR/JPY-OTC": "EUR/JPY",
+    "GBP/JPY-OTC": "GBP/JPY",
+    "AUD/USD-OTC": "AUD/USD",
+    "USD/CAD-OTC": "USD/CAD",
+}
+
+OTC_FORCAR = False
+
 INTERVALO = "1min"
 OUTPUTSIZE = 50
 INTERVALO_SCAN_SEGUNDOS = 60
