@@ -1,0 +1,187 @@
+Crie um projeto simples, funcional e organizado do zero para geração automática de sinais de opções binárias em Python.
+
+O objetivo é criar uma primeira versão funcional (MVP), com baixa complexidade, rodando em nuvem no Replit.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🎯 OBJETIVO DO SISTEMA
+
+* Gerar sinais automáticos CALL/PUT
+* Operar em M1
+* Utilizar mercado aberto (Forex real)
+* Enviar sinais automaticamente para Telegram
+* Rodar continuamente no Replit
+
+━━━━━━━━━━━━━━━━━━━━━━━
+📊 FONTE DOS DADOS
+
+Utilizar API real de Forex semelhante às utilizadas em plataformas de sinais.
+
+🔹 Fonte principal:
+Twelve Data API
+
+Endpoint:
+https://api.twelvedata.com/time_series
+
+━━━━━━━━━━━━━━━━━━━━━━━
+📈 PARES OPERADOS
+
+* EUR/USD
+* GBP/USD
+* USD/JPY
+* EUR/JPY
+* GBP/JPY
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🧠 ESTRATÉGIA
+
+Criar estratégia simples e funcional baseada em:
+
+1. EMA 9
+2. EMA 21
+3. RSI 14
+
+━━━━━━━━━━━━━━━━━━━━━━━
+📌 REGRAS DE ENTRADA
+
+🟢 CALL:
+
+* EMA 9 acima EMA 21
+* RSI acima de 50
+* Candle atual bullish
+
+🔴 PUT:
+
+* EMA 9 abaixo EMA 21
+* RSI abaixo de 50
+* Candle atual bearish
+
+━━━━━━━━━━━━━━━━━━━━━━━
+💡 SCORE
+
+Criar score simples:
+
+* Tendência = 3 pontos
+* RSI = 3 pontos
+* Candle = 3 pontos
+
+Total:
+0 a 9
+
+Enviar sinal apenas:
+score >= 6
+
+━━━━━━━━━━━━━━━━━━━━━━━
+📲 TELEGRAM
+
+Integrar com Telegram Bot.
+
+Variáveis:
+
+* TELEGRAM_BOT_TOKEN
+* TELEGRAM_CHAT_ID
+
+Formato da mensagem:
+
+🔽 PUT — GBPUSD
+⏰ Entrar às: HH:MM
+📊 M1
+💡 Score: 7/9
+🌐 Mercado Aberto
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🛡️ CONTROLE DE RISCO
+
+Criar sistema simples:
+
+* Anti-loss opcional
+* Configurável no config.py
+
+Variáveis:
+ANTI_LOSS_ENABLED = True
+MAX_CONSECUTIVE_LOSSES = 3
+PAUSE_AFTER_LOSS_MINUTES = 15
+
+Se atingir limite:
+
+* pausar sinais temporariamente
+
+━━━━━━━━━━━━━━━━━━━━━━━
+📊 MÓDULO MATEMÁTICO SIMPLES
+
+Salvar histórico em memória ou arquivo local simples.
+
+Calcular:
+
+* wins
+* losses
+* winrate
+
+Exibir no console:
+
+* taxa de acerto
+* quantidade de sinais
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🗂️ ESTRUTURA DO PROJETO
+
+Criar:
+
+main.py
+config.py
+strategy.py
+indicators.py
+telegram_bot.py
+data_provider.py
+risk_manager.py
+
+━━━━━━━━━━━━━━━━━━━━━━━
+⚙️ EXECUÇÃO
+
+* Atualizar mercado a cada 60 segundos
+* Gerar sinais automaticamente
+* Rodar continuamente
+
+━━━━━━━━━━━━━━━━━━━━━━━
+📦 REQUIREMENTS
+
+Utilizar:
+
+* requests
+* pandas
+* ta
+* python-telegram-bot
+
+Gerar requirements.txt automaticamente.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🔐 CONFIGURAÇÕES
+
+Criar config.py com:
+
+TWELVE_DATA_API_KEY
+TELEGRAM_BOT_TOKEN
+TELEGRAM_CHAT_ID
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🚨 IMPORTANTE
+
+* NÃO criar código excessivamente complexo
+* NÃO usar banco de dados inicialmente
+* NÃO usar OTC
+* NÃO usar IA avançada
+* NÃO usar Selenium
+* Criar sistema leve e funcional
+* Código limpo e comentado
+* Explicar passo a passo como rodar no Replit
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🎯 OBJETIVO FINAL
+
+Ao clicar em “Run” no Replit:
+
+* o sistema inicia
+* busca candles em tempo real
+* analisa os pares
+* gera sinais
+* envia automaticamente no Telegram
+* roda em loop contínuo
