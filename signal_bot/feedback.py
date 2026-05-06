@@ -1,6 +1,7 @@
 import requests
 import threading
 import time
+from typing import Callable
 from config import TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 from telegram_bot import enviar_mensagem
 
@@ -22,7 +23,7 @@ def _buscar_updates() -> list:
     return []
 
 
-def _processar_comando(texto: str, estatisticas: dict, risco) -> None:
+def _processar_comando(texto: str, estatisticas: dict, risco, salvar_stats: Callable) -> None:
     cmd = texto.strip().lower().split()[0]
 
     if cmd in ("/ganhou", "/win"):
@@ -31,12 +32,13 @@ def _processar_comando(texto: str, estatisticas: dict, risco) -> None:
         risco.registrar_vitoria()
         total = estatisticas["vitorias"] + estatisticas["derrotas"]
         taxa = (estatisticas["vitorias"] / total * 100) if total > 0 else 0.0
+        salvar_stats()
         enviar_mensagem(
             f"✅ Vitória registrada!\n"
             f"📊 Resultado: {estatisticas['vitorias']}V / {estatisticas['derrotas']}D\n"
             f"🎯 Taxa de acerto: {taxa:.1f}%"
         )
-        print(f"[feedback] ✅ Vitória registrada. Total: {estatisticas['vitorias']}V / {estatisticas['derrotas']}D | Taxa: {taxa:.1f}%")
+        print(f"[feedback] ✅ Vitória | {estatisticas['vitorias']}V/{estatisticas['derrotas']}D | {taxa:.1f}%")
 
     elif cmd in ("/perdeu", "/loss"):
         with _lock:
@@ -44,12 +46,13 @@ def _processar_comando(texto: str, estatisticas: dict, risco) -> None:
         risco.registrar_perda()
         total = estatisticas["vitorias"] + estatisticas["derrotas"]
         taxa = (estatisticas["vitorias"] / total * 100) if total > 0 else 0.0
+        salvar_stats()
         enviar_mensagem(
             f"❌ Derrota registrada.\n"
             f"📊 Resultado: {estatisticas['vitorias']}V / {estatisticas['derrotas']}D\n"
             f"🎯 Taxa de acerto: {taxa:.1f}%"
         )
-        print(f"[feedback] ❌ Derrota registrada. Total: {estatisticas['vitorias']}V / {estatisticas['derrotas']}D | Taxa: {taxa:.1f}%")
+        print(f"[feedback] ❌ Derrota | {estatisticas['vitorias']}V/{estatisticas['derrotas']}D | {taxa:.1f}%")
 
     elif cmd in ("/stats", "/resultado"):
         total = estatisticas["vitorias"] + estatisticas["derrotas"]
@@ -72,9 +75,9 @@ def _processar_comando(texto: str, estatisticas: dict, risco) -> None:
         )
 
 
-def _loop_feedback(estatisticas: dict, risco) -> None:
+def _loop_feedback(estatisticas: dict, risco, salvar_stats: Callable) -> None:
     global _ultimo_update_id
-    print("[feedback] 🎮 Sistema de feedback ativado. Aguardando /ganhou, /perdeu e /stats no Telegram.")
+    print("[feedback] 🎮 Sistema de feedback ativado. Aguardando /ganhou, /perdeu e /stats.")
     while True:
         updates = _buscar_updates()
         for update in updates:
@@ -84,15 +87,15 @@ def _loop_feedback(estatisticas: dict, risco) -> None:
                 continue
             texto = mensagem.get("text", "")
             chat_id = str(mensagem.get("chat", {}).get("id", ""))
-            if texto.startswith("/") and chat_id == str(TELEGRAM_CHAT_ID):
-                _processar_comando(texto, estatisticas, risco)
+            if texto.startswith("/") and chat_id == str(TELEGRAM_CHAT_ID).strip():
+                _processar_comando(texto, estatisticas, risco, salvar_stats)
         time.sleep(2)
 
 
-def iniciar_feedback(estatisticas: dict, risco) -> None:
+def iniciar_feedback(estatisticas: dict, risco, salvar_stats: Callable) -> None:
     thread = threading.Thread(
         target=_loop_feedback,
-        args=(estatisticas, risco),
+        args=(estatisticas, risco, salvar_stats),
         daemon=True
     )
     thread.start()

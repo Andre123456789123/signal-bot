@@ -12,6 +12,13 @@ class GerenciadorDeRisco:
         self.perdas_consecutivas = 0
         self.pausado_ate: datetime | None = None
 
+    def esta_pausado_silencioso(self) -> bool:
+        if not ANTI_LOSS_ATIVO:
+            return False
+        if self.pausado_ate and agora_sp() < self.pausado_ate:
+            return True
+        return False
+
     def esta_pausado(self) -> bool:
         if not ANTI_LOSS_ATIVO:
             return False

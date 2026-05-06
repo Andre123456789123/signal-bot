@@ -1,14 +1,21 @@
 import requests
-from datetime import datetime
+from datetime import datetime, timedelta
 import pytz
 from config import TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, FUSO_HORARIO
 
 _chat_id_ativo = TELEGRAM_CHAT_ID
 
 
+def hora_entrada_sao_paulo() -> str:
+    fuso = pytz.timezone(FUSO_HORARIO)
+    agora = datetime.now(fuso)
+    entrada = agora + timedelta(minutes=1)
+    return entrada.strftime("%H:%M")
+
+
 def hora_sao_paulo() -> str:
     fuso = pytz.timezone(FUSO_HORARIO)
-    return datetime.now(fuso).strftime("%H:%M")
+    return datetime.now(fuso).strftime("%H:%M:%S")
 
 
 def detectar_chat_id() -> None:
@@ -51,11 +58,11 @@ def enviar_sinal(par: str, direcao: str, score: int) -> bool:
     emoji = "🟢" if direcao == "CALL" else "🔴"
     seta = "🔼 CALL" if direcao == "CALL" else "🔽 PUT"
     simbolo = par.replace("/", "")
-    agora = hora_sao_paulo()
+    entrada = hora_entrada_sao_paulo()
 
     mensagem = (
         f"{emoji} {seta} — {simbolo}\n"
-        f"⏰ Entrar às: {agora} (Horário de Brasília)\n"
+        f"⏰ Entrar às: {entrada} (Horário de Brasília)\n"
         f"📊 M1\n"
         f"💡 Score: {score}/9\n"
         f"🌐 Mercado Aberto"
@@ -71,7 +78,7 @@ def enviar_sinal(par: str, direcao: str, score: int) -> bool:
     try:
         resposta = requests.post(url, json=payload, timeout=10)
         if resposta.status_code == 200:
-            print(f"[telegram] ✅ Sinal enviado: {direcao} {par} score={score}")
+            print(f"[telegram] ✅ Sinal enviado: {direcao} {par} score={score} | entrada às {entrada}")
             return True
         dados = resposta.json()
         print(f"[telegram] ❌ Falha ao enviar: {dados.get('description', resposta.text)}")
