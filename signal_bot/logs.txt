@@ -55,3 +55,7 @@
 [2026-05-07 09:03:58] HEARTBEAT ══════════════════
   🟢 BOT ONLINE | Modo: REGULAR | Score mín: 8/9
   📊 Sinais enviados: 47
+[2026-05-07 09:04:58] SINAL [REG] CALL GBP/JPY score=9/9 entrada=09:05
+[2026-05-07 09:05:26] SINAL [REG] CALL GBP/USD score=9/9 entrada=09:06
+[2026-05-07 09:05:38] SINAL [REG] CALL USD/JPY score=9/9 entrada=09:06
+[2026-05-07 09:05:50] SINAL [REG] CALL EUR/JPY score=9/9 entrada=09:06
