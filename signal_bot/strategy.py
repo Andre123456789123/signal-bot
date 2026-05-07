@@ -1,5 +1,6 @@
 from indicators import obter_indicadores
-from config import EMA_RAPIDA, EMA_LENTA, RSI_PERIODO, SCORE_MINIMO
+from config import EMA_RAPIDA, EMA_LENTA, RSI_PERIODO
+from market_hours import score_minimo
 import pandas as pd
 
 
@@ -39,7 +40,8 @@ def analisar(df: pd.DataFrame) -> dict | None:
     elif direcao == "PUT" and vela_baixa:
         score += 3
 
-    if score < SCORE_MINIMO or direcao is None:
+    minimo = score_minimo()
+    if score < minimo or direcao is None:
         return None
 
     return {

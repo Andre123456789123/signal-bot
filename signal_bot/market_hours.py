@@ -1,31 +1,50 @@
+import json
+import os
 from datetime import datetime
 import pytz
 from config import FUSO_HORARIO, OTC_FORCAR
+
+SETTINGS_FILE = os.path.join(os.path.dirname(__file__), "shared", "settings.json")
+
+
+def ler_settings() -> dict:
+    try:
+        if os.path.exists(SETTINGS_FILE):
+            with open(SETTINGS_FILE, "r") as f:
+                return json.load(f)
+    except Exception:
+        pass
+    return {"score_minimo": 6, "modo": "AMBOS"}
 
 
 def modo_atual() -> str:
     """
     Retorna 'OTC', 'REGULAR' ou 'AMBOS'.
-    - Fins de semana → apenas OTC
-    - Dias úteis → ambos (regular + OTC)
-    - OTC_FORCAR=True → apenas OTC independente do dia
+    Prioridade: OTC_FORCAR > settings.json > detecção automática de fim de semana.
     """
     if OTC_FORCAR:
         return "OTC"
 
-    fuso = pytz.timezone(FUSO_HORARIO)
-    agora = datetime.now(fuso)
-    dia_semana = agora.weekday()
+    settings = ler_settings()
+    modo_config = settings.get("modo", "AMBOS")
 
-    if dia_semana >= 5:
+    fuso = pytz.timezone(FUSO_HORARIO)
+    dia_semana = datetime.now(fuso).weekday()
+    fim_de_semana = dia_semana >= 5
+
+    if fim_de_semana and modo_config == "REGULAR":
         return "OTC"
 
-    return "AMBOS"
+    return modo_config
 
 
 def e_fim_de_semana() -> bool:
     fuso = pytz.timezone(FUSO_HORARIO)
     return datetime.now(fuso).weekday() >= 5
+
+
+def score_minimo() -> int:
+    return int(ler_settings().get("score_minimo", 6))
 
 
 def pares_ativos(pares_regular: list, pares_otc: list) -> tuple[list, list]:
