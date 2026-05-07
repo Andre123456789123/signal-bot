@@ -93,3 +93,33 @@
 [2026-05-07 09:34:34] HEARTBEAT ══════════════════
   🟢 BOT ONLINE | Modo: REGULAR | Score mín: 6/9
   📊 Sinais enviados: 67
+[2026-05-07 09:44:20] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: AMBOS | Score mín: 6/9
+  📊 Sinais enviados: 67
+[2026-05-07 09:55:00] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: AMBOS | Score mín: 6/9
+  📊 Sinais enviados: 67
+[2026-05-07 10:05:41] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: AMBOS | Score mín: 6/9
+  📊 Sinais enviados: 67
+[2026-05-07 10:16:22] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: AMBOS | Score mín: 6/9
+  📊 Sinais enviados: 67
+[2026-05-07 10:27:02] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: AMBOS | Score mín: 6/9
+  📊 Sinais enviados: 67
+[2026-05-07 10:37:45] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: AMBOS | Score mín: 6/9
+  📊 Sinais enviados: 67
+[2026-05-07 10:48:30] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: AMBOS | Score mín: 6/9
+  📊 Sinais enviados: 67
+[2026-05-07 10:59:11] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: AMBOS | Score mín: 6/9
+  📊 Sinais enviados: 67
+[2026-05-07 11:10:03] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: AMBOS | Score mín: 6/9
+  📊 Sinais enviados: 67
+[2026-05-07 11:20:48] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: AMBOS | Score mín: 6/9
+  📊 Sinais enviados: 67
