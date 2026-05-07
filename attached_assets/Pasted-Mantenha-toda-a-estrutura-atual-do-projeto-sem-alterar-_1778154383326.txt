@@ -1,0 +1,124 @@
+Mantenha toda a estrutura atual do projeto sem alterar a lógica existente.
+
+NÃO recrie o projeto.
+NÃO altere:
+
+* estratégia
+* Telegram
+* lógica dos sinais
+* estrutura principal
+
+Apenas adapte o sistema atual para funcionamento contínuo em nuvem no Replit de forma GRATUITA.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🎯 OBJETIVO
+
+Permitir que o bot continue funcionando automaticamente mesmo com:
+
+* navegador fechado
+* PC desligado
+* celular fechado
+
+O sistema deve continuar:
+
+* analisando mercado
+* gerando sinais
+* enviando sinais no Telegram
+* funcionando continuamente em loop
+
+━━━━━━━━━━━━━━━━━━━━━━━
+☁️ EXECUÇÃO CONTÍNUA GRATUITA
+
+Adaptar o projeto atual para funcionar corretamente no plano gratuito do Replit.
+
+Implementar:
+
+* loop contínuo estável
+* baixo consumo de recursos
+* estabilidade
+* recuperação automática de erros
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🔄 LOOP PRINCIPAL RESISTENTE
+
+Criar proteção no loop principal:
+
+* utilizar try/except
+* evitar encerramento do sistema
+* reiniciar automaticamente após falha
+* impedir travamentos
+
+━━━━━━━━━━━━━━━━━━━━━━━
+💓 HEARTBEAT
+
+Criar verificação periódica no console mostrando:
+
+BOT ONLINE
+Horário atual
+Quantidade de sinais enviados
+Status do sistema
+
+Exibir periodicamente para monitoramento.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+📋 LOGS
+
+Registrar automaticamente:
+
+* erros
+* reinícios
+* sinais enviados
+* horário
+* status do bot
+
+Criar arquivo simples:
+logs.txt
+
+━━━━━━━━━━━━━━━━━━━━━━━
+⚡ OTIMIZAÇÃO PARA REPLIT GRATUITO
+
+IMPORTANTE:
+
+O sistema deve ser otimizado para o plano gratuito.
+
+Implementar:
+
+* uso correto de sleep()
+* evitar excesso de chamadas API
+* evitar consumo excessivo
+* manter sistema leve
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🛡️ PROTEÇÃO
+
+Garantir que:
+
+* falhas da API não derrubem o bot
+* erros do Telegram não encerrem execução
+* o loop continue funcionando
+
+━━━━━━━━━━━━━━━━━━━━━━━
+🚨 IMPORTANTE
+
+NÃO:
+
+* recriar o projeto
+* modificar estratégia
+* modificar sinais
+* adicionar funcionalidades desnecessárias
+* adicionar banco de dados
+* adicionar Selenium
+* adicionar OTC
+* adicionar painel web
+
+Apenas transformar o projeto atual em um sistema contínuo e estável para nuvem.
+
+━━━━━━━━━━━━━━━━━━━━━━━
+📘 EXPLICAR NO FINAL
+
+1. Como deixar rodando continuamente no Replit gratuito
+2. Como monitorar se o bot está online
+3. Como reiniciar caso necessário
+4. Como visualizar logs
+5. Como reduzir risco do Replit parar o processo
+6. Como publicar/deployar gratuitamente mantendo o projeto leve

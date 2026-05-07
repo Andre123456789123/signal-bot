@@ -1,0 +1,2 @@
+[2026-05-07 08:48:28] INFO  Bot iniciado.
+[2026-05-07 08:48:52] SINAL [REG] CALL USD/JPY score=9/9 entrada=08:49
