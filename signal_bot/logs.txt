@@ -59,3 +59,37 @@
 [2026-05-07 09:05:26] SINAL [REG] CALL GBP/USD score=9/9 entrada=09:06
 [2026-05-07 09:05:38] SINAL [REG] CALL USD/JPY score=9/9 entrada=09:06
 [2026-05-07 09:05:50] SINAL [REG] CALL EUR/JPY score=9/9 entrada=09:06
+[2026-05-07 09:06:02] SINAL [REG] CALL GBP/JPY score=9/9 entrada=09:07
+[2026-05-07 09:06:19] SINAL [REG] CALL EUR/USD score=9/9 entrada=09:07
+[2026-05-07 09:06:30] SINAL [REG] CALL GBP/USD score=9/9 entrada=09:07
+[2026-05-07 09:06:42] SINAL [REG] PUT USD/JPY score=9/9 entrada=09:07
+[2026-05-07 09:07:05] SINAL [REG] CALL GBP/JPY score=9/9 entrada=09:08
+[2026-05-07 09:07:22] SINAL [REG] CALL EUR/USD score=9/9 entrada=09:08
+[2026-05-07 09:07:34] SINAL [REG] CALL GBP/USD score=9/9 entrada=09:08
+[2026-05-07 09:07:45] SINAL [REG] PUT USD/JPY score=9/9 entrada=09:08
+[2026-05-07 09:07:57] SINAL [REG] CALL EUR/JPY score=9/9 entrada=09:08
+[2026-05-07 09:08:25] SINAL [REG] CALL EUR/USD score=9/9 entrada=09:09
+[2026-05-07 09:08:48] SINAL [REG] PUT USD/JPY score=9/9 entrada=09:09
+[2026-05-07 09:09:11] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: REGULAR | Score mín: 8/9
+  📊 Sinais enviados: 62
+[2026-05-07 09:09:38] SINAL [REG] CALL GBP/USD score=9/9 entrada=09:10
+[2026-05-07 09:09:50] SINAL [REG] PUT USD/JPY score=9/9 entrada=09:10
+[2026-05-07 09:10:02] SINAL [REG] CALL EUR/JPY score=9/9 entrada=09:11
+[2026-05-07 09:10:14] SINAL [REG] CALL GBP/JPY score=9/9 entrada=09:11
+[2026-05-07 09:11:04] SINAL [REG] CALL EUR/JPY score=9/9 entrada=09:12
+[2026-05-07 09:14:18] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: REGULAR | Score mín: 8/9
+  📊 Sinais enviados: 67
+[2026-05-07 09:19:22] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: REGULAR | Score mín: 8/9
+  📊 Sinais enviados: 67
+[2026-05-07 09:24:26] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: REGULAR | Score mín: 8/9
+  📊 Sinais enviados: 67
+[2026-05-07 09:29:30] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: REGULAR | Score mín: 8/9
+  📊 Sinais enviados: 67
+[2026-05-07 09:34:34] HEARTBEAT ══════════════════
+  🟢 BOT ONLINE | Modo: REGULAR | Score mín: 6/9
+  📊 Sinais enviados: 67
