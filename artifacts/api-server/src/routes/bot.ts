@@ -31,6 +31,10 @@ function lerSettings() {
   }
 }
 
+router.get("/healthz", (_req, res) => {
+  res.json({ ok: true, ts: new Date().toISOString() });
+});
+
 router.get("/bot/stats", (req, res) => {
   const stats = lerStats();
   if (!stats) { res.status(500).json({ error: "Erro ao ler dados do bot" }); return; }

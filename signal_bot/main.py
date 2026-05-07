@@ -13,6 +13,7 @@ from telegram_bot import enviar_sinal, enviar_mensagem, testar_conexao, detectar
 from risk_manager import GerenciadorDeRisco
 from feedback import iniciar_feedback
 from market_hours import pares_ativos, modo_atual, e_fim_de_semana
+from keepalive import iniciar as iniciar_keepalive
 
 estatisticas = {"vitorias": 0, "derrotas": 0, "sinais": 0}
 risco = GerenciadorDeRisco()
@@ -132,6 +133,7 @@ def executar():
         )
 
     iniciar_feedback(estatisticas, risco, salvar_stats)
+    iniciar_keepalive()
 
     while True:
         regulares, otc_list = pares_ativos(PARES, PARES_OTC)
